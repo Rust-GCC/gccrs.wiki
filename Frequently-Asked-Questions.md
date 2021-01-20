@@ -6,7 +6,7 @@ Until this happens, rustc and the [Rust Reference](https://doc.rust-lang.org/sta
 
 ## What is the Plan for inconsistencies in behaviour
 
-If GCC Rust interprets a program differently from rustc this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
+If GCC Rust interprets a program differently from rustic, this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
 
 ## Why was adding GCC backend for rustc -- rejected?
 
@@ -20,7 +20,7 @@ The front-end could have leveraged the existing Rust code base and wrote binding
 
 We are aware of this. Borrow checking, for example, is planned to be implemented once the basics are there. In the current state, macros are not yet supported. So there is a long way until features like Async/Await or const generics will be implemented.
 
-We hope that with the announcement from Open Source Security, inc and Embecosm hiring Philip Herron for one year to bootstrap the project will get the core of the compiler in place and attract further resourcing.
+We hope that with the announcement from [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding) and [Embecosm](https://www.embecosm.com/2021/01/12/gcc-rust-how-it-can-be-achieved/) hiring Philip Herron for one year to bootstrap the project will get the core of the compiler in place and attract further resourcing.
 
 ### Benefits
 
