@@ -2,7 +2,7 @@
 
 Rust currently lacks a full language specification. The Sealed Rust project by Ferrous Systems (https://ferrous-systems.com/blog/sealed-rust-the-pitch/) is the first step in that direction. If Rust-GCC can help with that, we're happy to work together and move the formal specification forward.
 
-Until this happens, rustc and The Rust Reference will be used as the specification for Rust-GCC development.
+Until this happens, rustc and the [Rust Reference](https://doc.rust-lang.org/stable/reference/) will be used as the specification for Rust-GCC development.
 
 ## What is the Plan for inconsistencies in behaviour
 
