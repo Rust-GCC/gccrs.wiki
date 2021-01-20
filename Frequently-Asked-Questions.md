@@ -30,7 +30,7 @@ There is no plan to implement the Rust standard library from scratch, but we wil
 
 **CFI and Linux Kernel Problem**
 
-The recent announcement of Rust being allowed into the [Linux Kernel codebase](https://lwn.net/Articles/829858/) an interesting security implication has been highlighted by [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding). When code is compiled and use Link Time Optimization GCC emits GIMPLE directly into a section of each object file and LLVM does something similar but uses their own bytecode. In the case of mixing Rust compiler code and GCC built code in the Linux kernel this will mean compilers will be unable to perform a full link time optimization pass over all of the compiled code leading to an absent CFI (control flow integrity).
+The recent announcement of Rust being allowed into the [Linux Kernel codebase](https://lwn.net/Articles/829858/) an interesting security implication has been highlighted by [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding). When code is compiled and use Link Time Optimization GCC emits GIMPLE directly into a section of each object file and LLVM does something similar but uses their own bytecode. In the case of mixing Rust compiler code and GCC built code in the Linux kernel this will mean compilers will be unable to perform a full link time optimization pass over all of the compiled code leading to absent CFI (control flow integrity).
 
 References: 
 
