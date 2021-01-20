@@ -2,11 +2,11 @@
 
 Rust currently lacks a full language specification. The Sealed Rust project by Ferrous Systems (https://ferrous-systems.com/blog/sealed-rust-the-pitch/) is the first step in that direction. If Rust-GCC can help with that, we're happy to work together and move the formal specification forward.
 
-Until this happens, rustc and the [Rust Reference](https://doc.rust-lang.org/stable/reference/) will be used as the specification for Rust-GCC development.
+Until this happens, rustc and The [Rust Reference](https://doc.rust-lang.org/stable/reference/) will be used as the specification for Rust-GCC development.
 
 ## What is the Plan for inconsistencies in behaviour
 
-If GCC Rust interprets a program differently from rustic, this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
+If GCC Rust interprets a program differently from rustc this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
 
 ## Why was adding GCC backend for rustc -- rejected?
 
@@ -18,11 +18,29 @@ The front-end could have leveraged the existing Rust code base and wrote binding
 
 ## Re-implementing, a front-end from scratch, is a daunting project
 
+We are aware of this and believe now is the best time to implement alternative compilers since the focus on Rust's language stability.
+
+Moreover hope that with the announcement from [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding) and [Embecosm hiring Philip Herron](https://www.embecosm.com/2021/01/12/gcc-rust-how-it-can-be-achieved/) for one year to bootstrap the project will get the compiler's core and attract further resourcing.
+
+### Mitigations
+
+There is no plan to implement the Rust standard library from scratch, but we will reuse the existing standard library akin to GCCGO usage of libgo. We can leverage existing test suite from Rust to find gaps and inconsistencies in implementation.
+
 ### Benefits
 
-### GCC Plugins
+**CFI and Linux Kernel Problem**
 
-### Backend Support
+The recent announcement of Rust being allowed into the [Linux Kernel codebase](https://lwn.net/Articles/829858/) an interesting security implication has been highlighted by [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding). The official rustc compiler (LLVM) and mixing GCC compiled will lead to an absent CFI (control flow integrity) gap as part of Link Time Optimization. The result could LLVM the only compiler to build secure releases of the Linux Kernel when mixing in rust code.
 
-### GNU and LLVM parity
+**GCC Plugins**
+
+Existing GCC plugins such as those in the Linux Kernel project should be reusable since they target GIMPLE in the middle-end.
+
+**Rustc - Bootstrapping**
+
+It could be possible to bootstrap the official rustc compiler using GCC Rust.
+
+**Backend Support**
+
+LLVM is missing some backends that GCC can provide the gaps for in embedded development.
 
