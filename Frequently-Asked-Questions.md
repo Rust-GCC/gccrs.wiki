@@ -28,7 +28,7 @@ Moreover hope that with the announcement from [Open Source Security, inc](https:
 
 ## Why not use mrustc
 
-This project aims to compile older versions of the rustc compiler code as a bootstrap process. It takes advantage of C++14 features and extensive RTTI use; both are not allowed in GCC code.
+This project aims to compile older versions of the rustc compiler code as a bootstrap process. This would make GCC only support what mrustc supports. It takes advantage of C++14 features and extensive RTTI use; both are not allowed in GCC code.
 
 Even if exceptions were made for these its HIR and MIR implementations are still unstable, making a GCC front-end difficult to maintain in short and medium-term.
 
