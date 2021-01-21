@@ -2,15 +2,19 @@
 
 Rust currently lacks a full language specification. The Sealed Rust project by Ferrous Systems (https://ferrous-systems.com/blog/sealed-rust-the-pitch/) is the first step in that direction. If Rust-GCC can help with that, we're happy to work together and move the formal specification forward.
 
-Until this happens, rustc and The [Rust Reference](https://doc.rust-lang.org/stable/reference/) will be used as the specification for Rust-GCC development.
+Until this happens, rustc and The [Rust Reference](https://doc.rust-lang.org/stable/reference/) will be used as the Rust-GCC development specification.
 
 ## What is the Plan for inconsistencies in behaviour
 
-If GCC Rust interprets a program differently from rustc this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
+If GCC Rust interprets a program differently from rustc, this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
 
 ## Why was adding GCC backend for rustc -- rejected?
 
 GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC just as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust, instead of putting more burden on the already significant Rust community. 
+
+This JIT interface does not support cross-compilation in its current state:
+
+https://gcc.gnu.org/pipermail/jit/2020q3/001253.html
 
 ## Why not write the front-end in Rust using the existing compiler?
 
@@ -22,17 +26,23 @@ We are aware of this and believe now is the best time to implement alternative c
 
 Moreover hope that with the announcement from [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding) and [Embecosm hiring Philip Herron](https://www.embecosm.com/2021/01/12/gcc-rust-how-it-can-be-achieved/) for one year to bootstrap the project will get the compiler's core and attract further resourcing.
 
+## Why not use mrustc
+
+This project aims to compile older versions of the rustc compiler code as a bootstrap process. It takes advantage of C++14 features and extensive RTTI use; both are not allowed in GCC code.
+
+Even if exceptions were made for these its HIR and MIR implementations are still unstable, making a GCC front-end difficult to maintain in short and medium-term.
+
 ### Mitigations
 
 There is no plan to implement the Rust standard library from scratch, but we will reuse the existing standard library akin to GCCGO usage of libgo. We can leverage existing test suite from Rust to find gaps and inconsistencies in implementation.
 
-### Benefits
+##  Benefits
 
 **Mixing Rust and C/C++ and CFI**
 
-The recent announcement of Rust being allowed into the [Linux Kernel codebase](https://lwn.net/Articles/829858/) an interesting security implication has been highlighted by [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding). When code is compiled and use Link Time Optimization GCC emits GIMPLE directly into a section of each object file and LLVM does something similar but uses their own bytecode. In the case of mixing Rust compiler code and GCC built code in the Linux kernel this will mean compilers will be unable to perform a full link time optimization pass over all of the compiled code leading to absent CFI (control flow integrity).
+The recent announcement of Rust being allowed into the [Linux Kernel codebase](https://lwn.net/Articles/829858/) an interesting security implication has been highlighted by [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding). When code is compiled and uses Link Time Optimization GCC emits GIMPLE directly into a section of each object file, and LLVM does something similar but uses its own bytecode. In the case of mixing Rust compiler code and GCC built code in the Linux kernel, this will mean compilers will be unable to perform a full link-time optimization pass over all of the compiled code leading to absent CFI (control flow integrity).
 
-If Rust is available in the GNU toolchain this means releases can be built of the Linux kernel for example with CFI using LLVM or GCC.
+If Rust is available in the GNU toolchain, releases can be built on the Linux kernel for example with CFI using LLVM or GCC.
 
 References: 
 
