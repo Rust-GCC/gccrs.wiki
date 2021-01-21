@@ -10,11 +10,7 @@ If GCC Rust interprets a program differently from rustc, this is considered a bu
 
 ## Why was adding GCC backend for rustc -- rejected?
 
-GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC just as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust, instead of putting more burden on the already significant Rust community. 
-
-This JIT interface does not support cross-compilation in its current state:
-
-https://gcc.gnu.org/pipermail/jit/2020q3/001253.html
+GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC just as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust, instead of putting more burden on the already significant Rust community.
 
 ## Why not write the front-end in Rust using the existing compiler?
 
