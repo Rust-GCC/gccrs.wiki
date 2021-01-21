@@ -20,17 +20,17 @@ https://gcc.gnu.org/pipermail/jit/2020q3/001253.html
 
 The front-end could have leveraged the existing Rust code base and wrote bindings back to GIMPLE. Rustc MIR is currently unstable, which leaves a question to the level of stability in lowering MIR to GIMPLE with successive releases of both GCC and Rust. Nevermind a difficult bootstrapping problem in terms of the version of rustc supported for each release of GCC and regression testing of the GCC maintainers' front-end.
 
-## Re-implementing, a front-end from scratch, is a daunting project
-
-We are aware of this and believe now is the best time to implement alternative compilers since the focus on Rust's language stability.
-
-Moreover hope that with the announcement from [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding) and [Embecosm hiring Philip Herron](https://www.embecosm.com/2021/01/12/gcc-rust-how-it-can-be-achieved/) for one year to bootstrap the project will get the compiler's core and attract further resourcing.
-
 ## Why not use mrustc
 
 This project aims to compile older versions of the rustc compiler code as a bootstrap process. This would make GCC only support what mrustc supports. It takes advantage of C++14 features and extensive RTTI use; both are not allowed in GCC code.
 
 Even if exceptions were made for these its HIR and MIR implementations are still unstable, making a GCC front-end difficult to maintain in short and medium-term.
+
+## Re-implementing, a front-end from scratch, is a daunting project
+
+We are aware of this and believe now is the best time to implement alternative compilers since the focus on Rust's language stability.
+
+Moreover hope that with the announcement from [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding) and [Embecosm hiring Philip Herron](https://www.embecosm.com/2021/01/12/gcc-rust-how-it-can-be-achieved/) for one year to bootstrap the project will get the compiler's core and attract further resourcing.
 
 ### Mitigations
 
