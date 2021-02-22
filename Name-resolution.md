@@ -58,6 +58,8 @@ If you follow the above pice of code it is lexically very simple to follow so le
 
 Here you can see each block is broken down into an appropriate level of nesting for each block, each declaration be it a function, parameter or var decl has an ID in the real code everything has an ID but ignore that for now. Note the name resolution dump is not implemented yet and is an [open GSOC project](https://gcc.gnu.org/wiki/SummerOfCode).
 
+## Side table lookups
+
 When these mappings are built up we end up with a bunch of side table maps and lookups such that each rib can be looked up at any time.
 
 ```
