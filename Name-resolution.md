@@ -1,5 +1,3 @@
-# Name resolution
-
 Consider the following simple rust program:
 
 ```
