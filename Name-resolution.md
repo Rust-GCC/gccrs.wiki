@@ -31,7 +31,7 @@ When we assign ids and have lookup tables everything becomes reusable at all sta
 
 If you follow the above pice of code it is lexically very simple to follow so lets break this down into what the compiler see's this as:
 
-`
+```
 <name-scope-root id=ROOT_RIB_ID>
   
   <test id=1>
@@ -56,13 +56,14 @@ If you follow the above pice of code it is lexically very simple to follow so le
                <a id=16> // shadowing just becomes a new id
                <a ref=16 id=17>
            
-`
+```
 
 Here you can see each block is broken down into an appropriate level of nesting for each block, each declaration be it a function, parameter or var decl has an ID in the real code everything has an ID but ignore that for now. Note the name resolution dump is not implemented yet and is an [open GSOC project](https://gcc.gnu.org/wiki/SummerOfCode).
 
 When these mappings are built up we end up with a bunch of side table maps and lookups such that each rib can be looked up at any time.
 
-`root-rib id=ROOT_RIB_ID {
+```
+root-rib id=ROOT_RIB_ID {
     decls: [<fn test id=1>, <fn main id=6>]
     references: [
       <id=1>: [id=15],
@@ -100,6 +101,6 @@ When these mappings are built up we end up with a bunch of side table maps and l
         }
     }
 }
-`
+```
 
 The important piece here is that for every BlockExpr on a function for example compilers need to know all of the locals associated with this block in order for it to be able to build the correct stack frame information. https://en.wikipedia.org/wiki/Call_stack
