@@ -27,7 +27,7 @@ When we assign ids and have lookup tables everything becomes reusable at all sta
 
 ## Resolving names and IDs
 
-If you follow the above pice of code it is lexically very simple to follow so lets break this down into what the compiler see's this as:
+If you follow the above piece of code it is lexically very simple to follow so lets break this down into what the compiler see's this as:
 
 ```
 <name-scope-root id=ROOT_RIB_ID>
