@@ -28,14 +28,11 @@ We are aware of this and believe now is the best time to implement alternative c
 
 Moreover hope that with the announcement from [Open Source Security, inc](https://opensrcsec.com/open_source_security_announces_rust_gcc_funding) and [Embecosm hiring Philip Herron](https://www.embecosm.com/2021/01/12/gcc-rust-how-it-can-be-achieved/) for one year to bootstrap the project will get the compiler's core and attract further resourcing.
 
-### Mitigations
+### Mitigation for Borrow Checking
 
-Borrow Checker:
-***
 We aim to leverage https://github.com/rust-lang/polonius as a GCC plugin to avoid copyright assignment. Borrow checking is not required to produce code as its a compiler that naturally occurs through the design of the language.
 
-Standard Lib:
-***
+### Mitigation for Standard Lib
 
 There is no plan to implement the Rust standard library from scratch, but we will reuse the existing standard library akin to GCCGO usage of libgo. We can leverage the existing test suite from Rust to find gaps and inconsistencies in implementation.
 
