@@ -30,7 +30,14 @@ Moreover hope that with the announcement from [Open Source Security, inc](https:
 
 ### Mitigations
 
-There is no plan to implement the Rust standard library from scratch, but we will reuse the existing standard library akin to GCCGO usage of libgo. We can leverage existing test suite from Rust to find gaps and inconsistencies in implementation.
+Borrow Checker:
+***
+We aim to leverage https://github.com/rust-lang/polonius as a GCC plugin to avoid copyright assignment. Borrow checking is not required to produce code as its a compiler that naturally occurs through the design of the language.
+
+Standard Lib:
+***
+
+There is no plan to implement the Rust standard library from scratch, but we will reuse the existing standard library akin to GCCGO usage of libgo. We can leverage the existing test suite from Rust to find gaps and inconsistencies in implementation.
 
 ##  Benefits
 
