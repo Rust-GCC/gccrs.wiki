@@ -10,11 +10,11 @@ If GCC Rust interprets a program differently from rustc, this is considered a bu
 
 ## Why not write the front-end in Rust using the existing compiler?
 
-The front-end could have leveraged the existing Rust code base and wrote bindings back to GIMPLE. Rustc MIR is currently unstable, which leaves a question to the level of stability in lowering MIR to GIMPLE with successive releases of both GCC and Rust. Nevermind a difficult bootstrapping problem in terms of the version of rustc supported for each release of GCC and regression testing of the GCC maintainers' front-end.
+The front-end could have leveraged the existing Rust code base and wrote bindings back to GCC's GENERIC. Rustc MIR is currently unstable, which leaves a question to the level of stability in lowering MIR to GIMPLE with successive releases of both GCC and Rust. Nevermind a difficult bootstrapping problem in terms of the version of the Rust language support for each release of GCC which would require regression testing of the GCC maintainers' front-end.
 
 ## Why was adding GCC backend for rustc -- rejected?
 
-GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC just as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust, instead of putting more burden on the already significant Rust community. This option still has a bootstrapping issue as the interface does not support cross compilation.
+GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust. This option still has a bootstrapping issue, as the interface does not support cross-compilation.
 
 ## Why not use mrustc
 
