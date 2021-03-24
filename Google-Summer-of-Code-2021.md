@@ -22,16 +22,13 @@ Applications are submitted to the GCC Organisation over on: https://summerofcode
 
 Please put this information at the top of your proposal.
 
-    Your full name
-
-    University / current enrollment
-
-    Short bio / overview of your background and or experience
-
-    How can we contact you (email, GitHub username, etc.)? This information will help us associate all of your various usernames with you.
-        Email
-        GitHub username
-        Any other user name you want us to know about
+* Your full name
+* University / current enrollment
+* Short bio / overview of your background and or experience
+* How can we contact you (email, GitHub username, etc.)? This information will help us associate all of your various usernames with you.
+* * Email
+* * GitHub username
+* * Any other user name you want us to know about
 
 Also, please use your full real name in your GSoC portal profile, so that it appears in the proposal list.
 
