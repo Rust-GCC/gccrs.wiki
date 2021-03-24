@@ -8,19 +8,17 @@ Until this happens, rustc and The [Rust Reference](https://doc.rust-lang.org/sta
 
 If GCC Rust interprets a program differently from rustc, this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out inconsistencies in the specification of features in the language.
 
-## Why was adding GCC backend for rustc -- rejected?
-
-GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC just as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust, instead of putting more burden on the already significant Rust community.
-
 ## Why not write the front-end in Rust using the existing compiler?
 
 The front-end could have leveraged the existing Rust code base and wrote bindings back to GIMPLE. Rustc MIR is currently unstable, which leaves a question to the level of stability in lowering MIR to GIMPLE with successive releases of both GCC and Rust. Nevermind a difficult bootstrapping problem in terms of the version of rustc supported for each release of GCC and regression testing of the GCC maintainers' front-end.
 
+## Why was adding GCC backend for rustc -- rejected?
+
+GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC just as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust, instead of putting more burden on the already significant Rust community. This option still has a bootstrapping issue as the interface does not support cross compilation.
+
 ## Why not use mrustc
 
-This project aims to compile older versions of the rustc compiler code as a bootstrap process. This would make GCC only support what mrustc supports. It takes advantage of C++14 features and extensive RTTI use; both are not allowed in GCC code.
-
-Even if exceptions were made for these its HIR and MIR implementations are still unstable, making a GCC front-end difficult to maintain in short and medium-term.
+All GCC code requires copyright assignment to the FSF and GPL Licensed making it difficult to merge with. Mrustc also uses [RTTI](https://en.wikipedia.org/wiki/Run-time_type_information) features and C++14 which are also not supported within GCC codebase.
 
 ## Re-implementing, a front-end from scratch, is a daunting project
 
