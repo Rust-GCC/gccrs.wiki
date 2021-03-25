@@ -12,7 +12,7 @@ Improve debugging experience by improving the existing HIR dump to include HIR m
 ### Static Analysis:
 Add more deadcode/unreachable static analysis if a function is unused all functions after that point is unused. In this example bar is unused therefore foo is unused. Difficulty: Medium 
 
-`rust
+```rust
 fn foo() {
     ...
 }
@@ -28,7 +28,7 @@ fn test() {
 fn main() {
     test();
 }
-`
+```
 
 ### Mentor
 Mentored by Philip Herron. Required Skills include C/C++ and finding a way through a large codebase. 
