@@ -9,8 +9,8 @@ The application period completes on April 13, 2021, where you can apply to the G
 ### HIR and Typed HIR Dumps
 Improve debugging experience by improving the existing HIR dump to include HIR mappings information akin to rustc. We can leverage work here to then emit a name and type resolution dump. This will greatly improve the debugging experience with gcc-rust. We can use the official rustc compiler as a reference here for the HIR dump. Difficulty Medium
 
-https://github.com/Rust-GCC/gccrs/issues/89
-https://github.com/Rust-GCC/gccrs/issues/88
+* https://github.com/Rust-GCC/gccrs/issues/89
+* https://github.com/Rust-GCC/gccrs/issues/88
 
 ### Static Analysis:
 Add more deadcode/unreachable static analysis if a function is unused all functions after that point is unused. In this example bar is unused therefore foo is unused. Difficulty: Medium 
@@ -35,7 +35,7 @@ fn main() {
 
 ### Freezing
 
-Seet issue: https://github.com/Rust-GCC/gccrs/issues/114
+See issue: https://github.com/Rust-GCC/gccrs/issues/114
 
 ### Mentor
 Mentored by Philip Herron. Required Skills include C/C++ and finding a way through a large codebase. 
