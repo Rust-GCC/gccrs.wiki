@@ -30,6 +30,10 @@ fn main() {
 }
 ```
 
+### Freezing
+
+Seet issue: https://github.com/Rust-GCC/gccrs/issues/114
+
 ### Mentor
 Mentored by Philip Herron. Required Skills include C/C++ and finding a way through a large codebase. 
 
