@@ -13,7 +13,7 @@ Improve debugging experience by improving the existing HIR dump to include HIR m
 * https://github.com/Rust-GCC/gccrs/issues/88
 
 ### Static Analysis:
-Add more deadcode/unreachable static analysis if a function is unused all functions after that point is unused. In this example bar is unused therefore foo is unused. Difficulty: Medium 
+Add more deadcode/unreachable static analysis (waqrnings) if a function is unused all functions after that point is unused. In this example bar is unused therefore foo is unused. Difficulty: Medium 
 
 ```rust
 fn foo() {
@@ -32,6 +32,21 @@ fn main() {
     test();
 }
 ```
+
+Currently the implementation of unused code will warn for bar being unused but we could enhance this to understand that due to bar being unused all reference under that block are unused also marking foo to also be unused. The algorithm is very basic at the moment over in:
+
+https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-ast-resolve-unused.h
+
+### Mutability warnings
+
+In rust we could write something like:
+
+```rust
+let mut a = 123;
+let b = a;
+```
+
+This is perfectly fine but if we add tracking or read/writes to names in the resolver we can determine that a is never written to apart from its initializer and warn that a could be made immutable.
 
 ### Freezing
 
