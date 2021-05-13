@@ -16,7 +16,7 @@ The front-end could have leveraged the existing Rust code base and wrote binding
 
 GCC could have been added to rustc as a new backend akin to cranelift using the [GCC's new JIT interface](https://gcc.gnu.org/onlinedocs/jit/). Adding GCC as a backend to rustc would still keep it external to GCC and the GCC community. LLVM and GCC coexisting showed that those are culturally different groups. Adding a front end to GCC rather than a backend to rustc, we hope to get a second community invested in Rust.
 
-Libgccjit does not support cross-compilation the way LLVM does, leading to difficult packaging and distribution issues for the backend.
+GCC does not support cross-compilation the way LLVM does, where a library gets loaded with hooks for the target host. This could lead to difficult packaging problems for this approach.
 
 ## Why not use mrustc
 
