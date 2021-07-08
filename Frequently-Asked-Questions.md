@@ -18,6 +18,8 @@ GCC could have been added to rustc as a new backend akin to cranelift using the 
 
 GCC does not support cross-compilation the way LLVM does, where a library gets loaded with hooks for the target host. This could lead to difficult packaging problems for this approach.
 
+Note: a [libgccjit backend](https://github.com/rust-lang/compiler-team/issues/442) has been accepted into rustc in June 2021.
+
 ## Why not use mrustc
 
 Mrust has a different goal as to GCC Rust, where mrustc wants to bootstrap rustc providing minimal error/warning diagnostics back to the programmer.
