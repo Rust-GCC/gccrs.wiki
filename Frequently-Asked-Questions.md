@@ -6,7 +6,13 @@ Until this happens, rustc and The [Rust Reference](https://doc.rust-lang.org/sta
 
 ## What is the plan for inconsistencies in behaviour?
 
-If GCC Rust interprets a program differently from rustc, this is considered a bug (at this stage of the project). Once Rust-GCC can compile and verify all Rust programs, this can also help figure out any inconsistencies in the specification of features in the language.
+**If gccrs interprets a program differently from rustc, this is considered a bug.**
+
+Once Rust-GCC can compile and verify all Rust programs, this can also help figure out any inconsistencies in the specification of features in the language. This should help to get features right in _both_ compilers before they are stabilized.
+
+The GCC Rust project is not and will not provide a shortcut for getting features into the Rust language. It will follow the well established processes, i.e. RFCs.
+
+_NOTE: There are situations where it is not clear if something is a language feature. Those will be carefully considered on a case by case basis._
 
 ## Why not write the front-end in Rust using the existing compiler?
 
@@ -65,3 +71,6 @@ It could be possible to bootstrap the official rustc compiler using GCC Rust.
 
 LLVM is missing some backends that GCC supports, so a GCC Rust implementation can fill in the gaps for use in embedded development.
 
+**Backporting**
+
+This front-end is tightly integrated with GCC and could be backported to at least when gccgo was introduced. This can drive the adoption of Rust in cases where vendors only have a GNU toolchain they will receive a rust front-end for free as part of the upstream efforts.
