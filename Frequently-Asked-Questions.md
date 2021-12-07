@@ -30,7 +30,7 @@ Note: a [libgccjit backend](https://github.com/rust-lang/compiler-team/issues/44
 
 mrustc has a different goal to GCC Rust. mrustc aims to bootstrap rustc, and hence provides minimal error and warning diagnostics to the programmer.
 
-All GCC code requires copyright assignment to the FSF and GPL licensing, making it difficult to merge with. mrustc also uses features such as [RTTI](https://en.wikipedia.org/wiki/Run-time_type_information) and C++14, which are not supported within the GCC codebase.
+All GCC code requires GPL licensing, making it difficult to merge with. mrustc also uses features such as [RTTI](https://en.wikipedia.org/wiki/Run-time_type_information) and C++14, which are not supported within the GCC codebase.
 
 ## Re-implementing a front-end from scratch is a daunting project
 
