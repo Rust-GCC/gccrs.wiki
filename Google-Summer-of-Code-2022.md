@@ -11,7 +11,7 @@ Improve debugging experience by improving the existing HIR dump to include HIR m
 * Size: medium
 
 
-## Mentor
+### Mentor
 Mentored by Philip Herron. Required Skills include C/C++ and finding a way through a large codebase. 
 
 
@@ -27,7 +27,7 @@ They are currently duplicating warnings we have at the moment. The Deadcode pass
 * Difficulty: Medium 
 * Size: medium
 
-## Mentor
+### Mentor
 Mentored by Philip Herron. Required Skills include C/C++ and finding a way through a large codebase. 
 
 ## Port CPP constexpr.c
@@ -37,5 +37,15 @@ We need to be able to do constant folding regardless of optimization level for a
 * Difficulty: Hard 
 * Size: large
 
-## Mentor
+### Mentor
 Mentored by Philip Herron. Required Skills include C/C++ and finding a way through a large codebase. 
+
+## Reusing the Rustc testsuite
+
+Investigate reusing the Rustc testsuite in the short term by building a script to invoke the gccrs compiler on a specified testcase of the rust-testsuite and parse the annotations to determine if it should pass or fail. We could investigate porting it to reuse our dejagnu suite and use the appropriate annotations
+
+* Difficulty: medium 
+* Size: medium
+
+### Mentor
+Mentored by Philip Herron. Required Skills include Python and finding a way through a large codebase.
