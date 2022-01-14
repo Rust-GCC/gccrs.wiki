@@ -1,3 +1,5 @@
+Please read https://gcc.gnu.org/wiki/SummerOfCode for more detailed information, this wiki just contains information on the potential projects.
+
 # Possible Projects:
 
 Note these are simply possible projects, we are open to accepting proposals with your own ideas.
