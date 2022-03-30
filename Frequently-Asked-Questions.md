@@ -40,7 +40,8 @@ Moreover, we hope that with the announcement from [Open Source Security, inc](ht
 
 ### Mitigation for Borrow Checking
 
-We aim to leverage https://github.com/rust-lang/polonius as a GCC plugin to avoid copyright assignment. Borrow checking is not required to produce code.
+We aim to leverage [Polonius](https://github.com/rust-lang/polonius).
+Borrow checking is not required to produce code.
 
 ### Mitigation for Standard Lib
 
