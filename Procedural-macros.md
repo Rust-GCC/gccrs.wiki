@@ -18,7 +18,7 @@ fn test() {
 }
 ```
 
-Those macros are compiled as a shared object that is then dynamically loaded during the code expansion pass of the compiler.
+Those macros are compiled as a shared object that is then dynamically loaded during the code expansion pass of the compiler. In gccrs the compiler converts the part of the ast that should be expanded back to tokens. Then it converts those tokens to procedural macro types which are very similar to tokens. Those types are contained in a `TokenStream` structure akin of `std::vector<Token>`.
 
 ### Attribute
 
@@ -97,6 +97,12 @@ TokenStream [Ident { ident: "pub", span: #0 bytes(387..390) }, Ident { ident: "f
 ```
 
 Those types are defined in the [`proc_macro`](https://doc.rust-lang.org/proc_macro/) crate.
+
+* `TokenTree` - Tagged union of a `Punct`, `Ident`, `Group` or `Literal` (see below).
+* `Punct` - Single punctuation characters like `;`, `<`, `=`. May form "complex" punct (eg. `<<` == `<` + `<`).
+* `Ident` - Identifiers such as variable names, `true`, `false`, `_` **and** reserved keywords (`pub`. `as`, `async`...)
+* `Group` - Container for a `TokenStream` that may be enclosed with delimiters (`(`, `{`, `[` ). A group with no delimiter is valid.
+* `TokenStream` - vector like structure containing multiple `TokenTree`.
 
 ## `proc_macro` crate
 
