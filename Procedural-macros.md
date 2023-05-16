@@ -1,12 +1,12 @@
-[Procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html) (often abbreviated `proc macros`) are a mechanism in rust that takes input code, modify it and output valid rust code.
+[Procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html) (often abbreviated `proc macros`) are a mechanism in rust that takes input code, modify it and output valid rust code. They differ from [MBE](https://doc.rust-lang.org/reference/macros-by-example.html).
 
-A procedural macro can only be declared in an external crate rather than directly the crate containing the code to modify, this implies at least two compilation passes, first the procedural macro crate is compiled then the actual code requiring the macro. Note that multiple proc macros may live in the same crate though.
+A procedural macro shall declared in an external crate rather than directly the crate containing the code to modify, this implies at least two compilation passes, first the procedural macro crate is compiled then the actual code requiring the macro. Note that multiple procedural macros may live in the same crate though.
 
 Procedural macros are a feature required in order to compile the rust standard library.
 
 # Procedural macros details
 
-There is three kind of procedural macros that should be used depending on the intent as well as the context.
+There are three kinds of procedural macros that should be used depending on the intent as well as the context.
 
 ```rust
 trait Titi {}
@@ -20,7 +20,7 @@ fn test() {
 }
 ```
 
-Those macros are compiled as a shared object that is then dynamically loaded.
+Those macros are compiled as a shared object that is then dynamically loaded during the code expansion pass of the compiler.
 
 ### Attribute
 
@@ -101,11 +101,11 @@ Those types are defined in the [`proc_macro`](https://doc.rust-lang.org/proc_mac
 
 ## `proc_macro` crate
 
-Users are interacting with those types and their functions directly, this means we cannot break this API, it shall stay the same as rustc as we want any valid code accepted by rustc also accepted by our compiler. There is a major problem though, this crate is closely related to rustc.
+Users are interacting with those types and their functions directly, this means we cannot break this API, it shall stay the same as rustc as we want any valid code accepted by rustc also accepted by our compiler. There is a major problem though, this crate is closely related to rustc. Some internal types in this crate are tied to rustc implementation.
 
-This crate is not only used by the user's procedural macro, but also by rustc. The latter uses it for the definition of the various types that can be found in the API.
+We cannot bypass this situation as this crate is not only used by the user's procedural macro, but also by rustc. The latter uses it for the definition of the various types that can be found in the API.
 
-Since we cannot uses the `proc_macro` crate, directly with gccrs, we need to create our own `proc_macro` crate so the compiler and the user's procedural macro can retrieve the types definition and their associated functions.
+Since we cannot uses the `proc_macro` crate directly with gccrs, we need to create our own `proc_macro` crate so the compiler and the user's procedural macro can retrieve the types definition and their associated functions.
 
 The user's procedural macro will be written in rust, our `proc_macro` crate shall thus expose rust function and types. But our compiler is written in c++, and can therefore only understand c/cpp types and functions. That's why we've created a "compatibility layer" through ffi.
 
@@ -123,12 +123,25 @@ Right now there is a c++ library named `libproc_macro` that should be renamed to
 
 Currently there is some unimplemented functions in `libproc_macro` to convert a given string to a `TokenStream` type as defined in the `proc_macro` crate because they need to lex/parse the string. It will be required to split the lexer/parser from gccrs and put it as it's own module so we could implement those functions.
 
+As so, the final organization might look more like this:
+
+```mermaid
+flowchart LR
+
+U([my user procedural macro]) -->|linked against| R[rust interface]
+R -->|linked against| C[libproc_macro cpp]
+C -->|linked against| L[lexer/parser library]
+G[gccrs] -->|linked against| C
+G -->|linked against| L
+G -->|dynamically load| U
+```
+
 # Interactions
 
-- The compiler interact with a user procedural macro through calls to `dlopen` and `dlsym`.
-- The user's procedural macro interact with `proc_macro` types through rust calls to the `libproc_macro` library.
-- The `proc_macro` library, acting as an interface interact with the "internal" procedural macro library through ffi.
-- The internal proc_macro library interact with the parser/lexer through cpp function calls.
+- The compiler interacts with a user procedural macro through calls to `dlopen` and `dlsym`.
+- The user's procedural macro interacts with `proc_macro` types through rust calls to the `libproc_macro` library.
+- The `proc_macro` library, acting as an interface interacts with the "internal" procedural macro library through ffi.
+- The internal proc_macro library interacts with the parser/lexer through cpp function calls.
 
 ```mermaid
 sequenceDiagram
