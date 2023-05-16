@@ -100,13 +100,13 @@ Those types are defined in the [`proc_macro`](https://doc.rust-lang.org/proc_mac
 
 ## `proc_macro` crate
 
-Users are interacting with those types and their functions directly, this means we cannot break this API, it shall stay the same as rustc as we want any valid code accepted by rustc also accepted by our compiler. There is a major problem though, this crate is closely related to rustc. Some internal types in this crate are tied to rustc implementation.
+Users are interacting with those types and their functions directly, this means we cannot break this API, it shall stay the same as rustc as we want any valid code accepted by rustc also accepted by our compiler. There is a major problem though, this crate is closely related to rustc. Some internal types in this crate are tied to rustc's implementation.
 
 We cannot bypass this situation as this crate is not only used by the user's procedural macro, but also by rustc. The latter uses it for the definition of the various types that can be found in the API.
 
-Since we cannot uses the `proc_macro` crate directly with gccrs, we need to create our own `proc_macro` crate so the compiler and the user's procedural macro can retrieve the types definition and their associated functions.
+Since we cannot use the `proc_macro` crate directly with gccrs, we need to create our own `proc_macro` crate so the compiler and the user's procedural macro can retrieve the types definition and their associated functions.
 
-The user's procedural macro will be written in rust, our `proc_macro` crate shall thus expose rust function and types. But our compiler is written in c++, and can therefore only understand c/cpp types and functions. That's why we've created a "compatibility layer" through ffi.
+The user's procedural macro will be written in rust, our `proc_macro` crate shall thus expose Rust function and types. But our compiler is written in C++, and can therefore only understand C/C++ types and functions. That's why we've created a "compatibility layer" through FFI.
 
 The user's procedural macro will be statically linked against a `proc_macro` library written in rust which is itself linked against an internal `proc_macro` library which could be used by the compiler.
 
@@ -118,7 +118,7 @@ R -->|linked against| C[libproc_macro cpp]
 G[gccrs] -->|linked against| C
 ```
 
-Right now there is a c++ library named `libproc_macro` that should be renamed to something such as `libproc_macro_internal`, whilst the rust directory inside shall lives on it's own under the `libproc_macro` denomination.
+Right now there is a C++ library named `libproc_macro` that should be renamed to something such as `libproc_macro_internal`, whilst the rust directory inside shall lives on its own under the `libproc_macro` denomination.
 
 Currently there is some unimplemented functions in `libproc_macro` to convert a given string to a `TokenStream` type as defined in the `proc_macro` crate because they need to lex/parse the string. It will be required to split the lexer/parser from gccrs and put it as it's own module so we could implement those functions.
 
@@ -139,8 +139,8 @@ G -->|dynamically load| U
 
 - The compiler interacts with a user procedural macro through calls to `dlopen` and `dlsym`.
 - The user's procedural macro interacts with `proc_macro` types through rust calls to the `libproc_macro` library.
-- The `proc_macro` library, acting as an interface interacts with the "internal" procedural macro library through ffi.
-- The internal proc_macro library interacts with the parser/lexer through cpp function calls.
+- The `proc_macro` library, acting as an interface interacts with the "internal" procedural macro library through FFI.
+- The internal `proc_macro` library interacts with the parser/lexer through C++ function calls.
 
 ```mermaid
 sequenceDiagram
