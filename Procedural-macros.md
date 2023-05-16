@@ -1,8 +1,6 @@
-[Procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html) (often abbreviated `proc macros`) are a mechanism in rust that takes input code, modify it and output valid rust code. They differ from [MBE](https://doc.rust-lang.org/reference/macros-by-example.html).
+[Procedural macros](https://doc.rust-lang.org/reference/procedural-macros.html) (often abbreviated `proc macros`) are a mechanism in rust that takes input code, modify it and output valid rust code. They differ from [MBE](https://doc.rust-lang.org/reference/macros-by-example.html)s.
 
-A procedural macro shall declared in an external crate rather than directly the crate containing the code to modify, this implies at least two compilation passes, first the procedural macro crate is compiled then the actual code requiring the macro. Note that multiple procedural macros may live in the same crate though.
-
-Procedural macros are a feature required in order to compile the rust standard library.
+A procedural macro shall be declared in an external crate rather than directly in the crate containing the code to modify, this implies at least two compilation passes, first the procedural macro crate is compiled then the actual code requiring the macro. Note that multiple procedural macros may live in the same crate.
 
 # Procedural macros details
 
@@ -16,7 +14,7 @@ struct Toto;
 
 #[tata] // Attribute proc macro.
 fn test() {
-  tutu!(); // Bang/function like proc macro.
+  tutu!(); // Bang/function like proc macro. same as "regular macros"!
 }
 ```
 
@@ -24,7 +22,7 @@ Those macros are compiled as a shared object that is then dynamically loaded dur
 
 ### Attribute
 
-This kind of procedural macro can be found on [items, trait implementation as well as trait definition](https://doc.rust-lang.org/reference/attributes.html).
+This kind of procedural macro can be found on [items, trait implementations as well as trait definitions](https://doc.rust-lang.org/reference/attributes.html).
 
 ```rust
 #[proc_macro_attribute]
@@ -58,7 +56,7 @@ Note that even though function like and derive procedural macros share the same 
 
 ## Macro priority
 
-Macros are expanded from the outermost macro to the innermost one. As so in the following situation:
+Macros are expanded from the outermost macro to the innermost one (lazily). So in the following situation:
 
 ```rust
 #[alpha]
@@ -68,9 +66,10 @@ pub fn order() -> i32 {
 }
 ```
 
-Alpha will see the `beta` attribute but not itself, while `beta` won't see alpha.
+`alpha` will see the `beta` attribute but not itself, while `beta` won't see `alpha`.
 
-Multiple derive macros in the same directive such as in the following snippet will be applied from left to right and
+Multiple derive macros in the same directive such as in the following snippet will be applied from left to right:
+
 ```rust
 #[derive(Gamma, Iota, Mu, Gamma)]
 union TUnion {
@@ -78,7 +77,7 @@ union TUnion {
   tata: f32,
 }
 ```
-As they are part of the same group, Iota will *not* see any call to any `Mu` nor `Gamma`. Gamma will be called twice.
+As they are part of the same group, `Iota` will *not* see any call to any `Mu` nor `Gamma`. `Gamma` will be called twice.
 
 ## Macro input/output
 
