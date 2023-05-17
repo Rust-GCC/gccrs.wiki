@@ -2,6 +2,8 @@
 
 A procedural macro shall be declared in an external crate rather than directly in the crate containing the code to modify, this implies at least two compilation passes, first the procedural macro crate is compiled then the actual code requiring the macro. Note that multiple procedural macros may live in the same crate.
 
+Procedural macros must reside in the root of their crate.
+
 # Procedural macros details
 
 There are three kinds of procedural macros that should be used depending on the intent as well as the context.
