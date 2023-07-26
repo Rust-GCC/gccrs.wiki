@@ -137,9 +137,7 @@ flowchart LR
 
 U([my user procedural macro]) -->|linked against| R[rust interface]
 R -->|linked against| C[libproc_macro cpp]
-C -->|linked against| L[lexer/parser library]
 G[gccrs] -->|linked against| C
-G -->|linked against| L
 G -->|dynamically load| U
 ```
 
