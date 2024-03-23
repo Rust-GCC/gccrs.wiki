@@ -51,8 +51,30 @@ make check-rust
 
 Note that you can launch the tests on multiple jobs but the output will be a little bit messed up.
 
-- XFAIL
-- XPASS
-- FAIL
-- PASS
-- UNSUPPORTED
+* `XFAIL` - Test is expected to fail
+* `XPASS` - 
+* `FAIL` - Test failed
+* `PASS`- Test passed
+* `UNSUPPORTED` - Test is unsupported on this target
+
+Tests are using the DejaGNU framework.
+
+TODO: Add test sum + log location
+
+# Setting up a development environment
+
+Commits need to be properly formatted
+
+# Running the compiler
+
+The compiler driver is called gcc but the rust compiler is `crab1`, the binary is located under `$GCC_TOP_DIR/build/gcc/crab1`.
+
+A few options are quite handy:
+* `-frust-debug` prints a lot of debug information during the compilation
+* `-frust-dump-*` dumps various internal representations (AST/HIR/GENERIC/GIMPLE/...)
+
+You may want to add a variable in your environment to avoid passing the experimental flag every time you invoke `crab1`.
+
+```bash
+export GCCRS_INCOMPLETE_AND_EXPERIMENTAL_COMPILER_DO_NOT_USE=1
+```
