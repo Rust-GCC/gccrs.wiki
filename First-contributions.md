@@ -70,15 +70,17 @@ Test results and options used are available in `$GCC_TOP_DIR/build/gcc/testsuite
 
 ## Commits
 
-GCC requires a specific format in commit messages. A commit message shall contains the following elements.
+GCC requires a specific format in commit messages. A commit message shall contains the following elements:
 * Short title
 * Description (why the commit exists)
 * Changelog
+
+Every commit shall have clear copyright information. When using [Developer's Certificate of Origin](https://gcc.gnu.org/dco.html), a commit may need a `Signed-off-by` line:
 * Commit sign off (`git commit -s`)
 
 ### Changelog
 
-The changelog is quite tricky to get right, a git command is therefore provided to generate most of it. This command can be installed by launching the git customization shell script in `contrib`.
+The changelog is quite tricky to get right, a git command is therefore provided to generate most of it. This command can be installed by launching the git customization shell script in `contrib`:
 
 ```bash
 $GCC_TOP_DIR/contrib/gcc-git-customization.sh
@@ -90,11 +92,17 @@ This script provides a new git command to replace `git commit`.
 git gcc-commit-mklog -s
 ```
 
-### Developper certificate of origin
+Alternatively, a direct invocation of the python script can be used to scaffold the changelog to be used in the commit message:
 
-We require people to sign their commit using [the `-s` option](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt--s). This option will append a signature to the commit's message. This signature acknowledges the developper owns the right of the code. You can find more informations about this [on the official DCO website](https://developercertificate.org/) as well as the [gnu website](https://gcc.gnu.org/dco.html). Note that we also require everyone to send a message in their first pull request stating they understood and agreed with the DCO.
+```bash
+$ git show | $GCC_TOP_DIR/contrib/mklog.py
+```
 
-There is an alternative to the DCO system but it may be harder to setup, check the GNU website for more informations.
+### Developer's certificate of origin
+
+We require people to sign their commit using [the `-s` option](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt--s). This option will append a signature to the commit's message. This signature acknowledges the developer owns the right of the code. You can find more information about this [on the official DCO website](https://developercertificate.org/) as well as the [gnu website](https://gcc.gnu.org/dco.html). Note that we also require everyone to send a message in their first pull request stating they understood and agreed with the DCO.
+
+There is an alternative to the DCO system but it may be harder to setup, check the GNU website for more information.
 
 ## Code format
 
