@@ -57,24 +57,77 @@ Note that you can launch the tests on multiple jobs but the output will be a lit
 * `PASS`- Test passed
 * `UNSUPPORTED` - Test is unsupported on this target
 
-Tests are using the DejaGNU framework.
+Tests are using the [DejaGNU framework](https://www.gnu.org/software/dejagnu/).
 
-TODO: Add test sum + log location
+Test results and options used are available in `$GCC_TOP_DIR/build/gcc/testsuite/rust/rust.sum`. You can also access test output in `$GCC_TOP_DIR/build/gcc/testsuite/rust/rust.log` if you wish to quickly investigate why a test is failing.
 
 # Setting up a development environment
 
-Commits need to be properly formatted
+⚠️ Every GCC commit shall compile properly.
+
+## Commits
+
+GCC requires a specific format in commit messages. A commit message shall contains the following elements.
+* Short title
+* Description (why the commit exists)
+* Changelog
+* Commit sign off (`git commit -s`)
+
+### Changelog
+
+The changelog is quite tricky to get right, a git command is therefore provided to generate most of it. This command can be installed by launching the git customization shell script in `contrib`.
+
+```bash
+$GCC_TOP_DIR/contrib/gcc-git-customization.sh
+```
+
+This script provides a new git command to replace `git commit`.
+
+```bash
+git gcc-commit-mklog -s
+```
+
+### Developper certificate of origin
+
+We require people to sign their commit using [the `-s` option](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt--s). This option will append a signature to the commit's message. This signature acknowledges the developper owns the right of the code. You can find more informations about this [on the official DCO website](https://developercertificate.org/) as well as the [gnu website](https://gcc.gnu.org/dco.html). Note that we also require everyone to send a message in their first pull request stating they understood and agreed with the DCO.
+
+There is an alternative to the DCO system but it may be harder to setup, check the GNU website for more informations.
+
+## Code format
+
+We use `clang-format` to check and format the patches. The configuration can be found at `$GCC_TOP_DIR/contrib/clang-format`. You may copy this file to the root directory using the following command to ensure `clang-format` works properly.
+
+```bash
+mv $GCC_TOP_DIR/contrib/clang-format $GCC_TOP_DIR/.clang-format
+```
+
+Version 10 of `clang-format` shall be used as newer versions are incompatible. All commits shall be properly formatted, "format commits" shall be avoided at all cost because it makes the commit history harder to work with.
 
 # Running the compiler
 
 The compiler driver is called gcc but the rust compiler is `crab1`, the binary is located under `$GCC_TOP_DIR/build/gcc/crab1`.
 
 A few options are quite handy:
-* `-frust-debug` prints a lot of debug information during the compilation
-* `-frust-dump-*` dumps various internal representations (AST/HIR/GENERIC/GIMPLE/...)
+* `-frust-debug` - prints a lot of debug information during the compilation.
+* `-frust-dump-*` - dumps various internal representations (AST/HIR/GENERIC/GIMPLE/...).
+* `-frust-compile-until=` - allows the compiler to stop at a given step.
 
 You may want to add a variable in your environment to avoid passing the experimental flag every time you invoke `crab1`.
 
 ```bash
 export GCCRS_INCOMPLETE_AND_EXPERIMENTAL_COMPILER_DO_NOT_USE=1
+```
+
+# First contribution
+
+We usually advise people to choose a recent issue (some may be outdated) with the tag [`good-first-pr`](https://github.com/Rust-GCC/gccrs/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-pr) to begin with. You can ask a maintainer to be assigned to the issue, it will prevent people from doing the same work. You may then create a branch on your fork and work on identifying and fixing the issue before opening a PR. Do not forget to add a new test to highlight the fixed behavior.
+
+You can open a PR early if you want some feedback, please use the "draft" status until your PR is ready for review and merge.
+
+# Misc
+
+You may want to use a language server protocol. A compilation database can be generated using [`bear`](https://github.com/rizsotto/Bear), older versions are incompatible with multiple jobs. You either need to compile bear from source or use it using only one job. You don't need to regenerate the database everytime.
+
+```bash
+bear -- make -j1
 ```
