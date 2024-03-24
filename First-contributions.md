@@ -120,10 +120,48 @@ export GCCRS_INCOMPLETE_AND_EXPERIMENTAL_COMPILER_DO_NOT_USE=1
 
 # First contribution
 
-We usually advise people to choose a recent issue (some may be outdated) with the tag [`good-first-pr`](https://github.com/Rust-GCC/gccrs/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-pr) to begin with. You can ask a maintainer to be assigned to the issue, it will prevent people from doing the same work. You may then create a branch on your fork and work on identifying and fixing the issue before opening a PR. Do not forget to add a new test to highlight the fixed behavior.
+We usually advise people to choose a recent issue (some may be outdated) with the tag [`good-first-pr`](https://github.com/Rust-GCC/gccrs/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-pr) to begin with. You can ask a maintainer to be assigned to the issue, it will prevent people from doing the same work. You may then create a branch on your fork and work on identifying and fixing the issue before opening a PR.
+
+## Add a new file
+
+It may be required to add a new file, this can be done easily by modifying `$GCC_TOP_DIR/gcc/rust/Make-lang.in`. GCC uses `.cc` extension for C++ files.
+
+## Writing a test
+
+Do not forget to add a new test to highlight the fixed behavior. The rust testsuite can be found in `$GCC_TOP_DIR/gcc/testsuite/rust`. Most test only run the compiler and not the resulting binary. The former can be found under `compile` while the latter can be found under `execute`.
+
+A test usually runs the compiler with a given set of flags on some rust code and expects some output such as an error message. You may specify additional flags using the following directive.
+
+```rust
+// { dg-additional-options "-fXXXXX -fYYYYY" }
+```
+
+Compiler output shall matches the exact error location this can be achieved easily when only one error is emitted on a given line. Dots can match any character, we're using it here to match quotation marks around the item name and the error number.
+
+```rust
+use foo::bar; // { dg-error "unresolved import .foo::bar. .E0433." }
+```
+
+Sometimes multiple errors can arise on the same line, we therefore cannot match those using this simple syntax but we can move the DejaGnu directive to another line.
+
+```rust
+use foo::{bar, baz};
+// { dg-error "unresolved import .foo::bar. .E0433" "" { target *-*-* } .-1 }
+// { dg-error "unresolved import .foo::baz. .E0433" "" { target *-*-* } .-2 }
+```
+
+If your test is an "execute" test, you can match it's output using the following DejaGNU directive.
+
+```rust
+// { dg-output "Hello world\r*\n" }
+```
+Note the additional `\r*` to prevent the test from failing to match on platforms where the cariage return character is required.
+
+## Draft PRs
 
 You can open a PR early if you want some feedback, please use the "draft" status until your PR is ready for review and merge.
 
+Most of the code you'll have to work on is in `$GCC_TOP_DIR/gcc/rust` but you may in some rare occasions have to modify code in `$GCC_TOP_DIR/libgrust`. 
 # Misc
 
 You may want to use a language server protocol. A compilation database can be generated using [`bear`](https://github.com/rizsotto/Bear), older versions are incompatible with multiple jobs. You either need to compile bear from source or use it using only one job. You don't need to regenerate the database everytime.
