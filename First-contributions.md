@@ -22,7 +22,10 @@ This guide will assume you created a `build` directory at the root of the projec
 You may want to use some additional flags or specify the compiler (Yes, GCC can be compiled with clang!). Here is another example with some extra configuration:
 
 ```bash
-../configure CC="ccache clang" CXX="ccache clang++" CFLAGS="-O0 -g3" CXXFLAGS="-O0 -g3" LD_FLAGS="-fuse-ld=mold" --disable-bootstrap --enable-multilib --enable-languages=rust
+../configure CC="ccache clang" CXX="ccache clang++" CFLAGS="-O0 -g3" \
+   CXXFLAGS="-O0 -g3" \
+   LD_FLAGS="-fuse-ld=mold" \
+   --disable-bootstrap --enable-multilib --enable-languages=rust
 ```
 
 This configuration will require additional tools but may speedup your workflow.
