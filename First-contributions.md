@@ -116,7 +116,7 @@ Version 10 of `clang-format` shall be used as newer versions are incompatible. A
 
 # Running the compiler
 
-The compiler driver is called gcc but the rust compiler is `crab1`, the binary is located under `$GCC_TOP_DIR/build/gcc/crab1`.
+The compiler driver is called `gcc` but the rust compiler is `crab1`, the binary is located under `$GCC_TOP_DIR/build/gcc/crab1`.
 
 A few options are quite handy:
 * `-frust-debug` - prints a lot of debug information during the compilation.
@@ -141,7 +141,7 @@ It may be required to add a new file, this can be done easily by modifying `$GCC
 
 Do not forget to add a new test to highlight the fixed behavior. The rust testsuite can be found in `$GCC_TOP_DIR/gcc/testsuite/rust`. Most test only run the compiler and not the resulting binary. The former can be found under `compile` while the latter can be found under `execute`.
 
-A test usually runs the compiler with a given set of flags on some rust code and expects some output such as an error message. You may specify additional flags using the following directive.
+A test usually runs the compiler with a given set of flags on some rust code and expects some output such as an error message. You may specify additional flags using the following directive (refer to the full documentation on [DejaGNU](https://www.gnu.org/software/dejagnu/manual/index.html) or the [GCC specifics](https://gcc.gnu.org/onlinedocs/gccint/Directives.html) for more information)
 
 ```rust
 // { dg-additional-options "-fXXXXX -fYYYYY" }
