@@ -34,7 +34,15 @@ This configuration will require additional tools but may speedup your workflow.
 - Debug informations are enabled.
 - `mold` is used instead of `ld` for linking stage.
 
-⚠️ Archlinux may require further configuration. TODO: add required additional options (PIE ?)
+
+<details>
+<summary>⚠️ Archlinux may require further configuration.</summary>
+
+* CXXFLAGS `-fno-pie`
+* CFLAGS `-fno-pie`
+* LDFLAGS `-no-pie`
+</details>
+
 
 ## Build
 
@@ -55,7 +63,7 @@ make check-rust
 Note that you can launch the tests on multiple jobs but the output will be a little bit messed up.
 
 * `XFAIL` - Test is expected to fail
-* `XPASS` - 
+* `XPASS` - Unexpected success
 * `FAIL` - Test failed
 * `PASS`- Test passed
 * `UNSUPPORTED` - Test is unsupported on this target
@@ -172,7 +180,31 @@ Note the additional `\r*` to prevent the test from failing to match on platforms
 
 You can open a PR early if you want some feedback, please use the "draft" status until your PR is ready for review and merge.
 
-Most of the code you'll have to work on is in `$GCC_TOP_DIR/gcc/rust` but you may in some rare occasions have to modify code in `$GCC_TOP_DIR/libgrust`. 
+## Navigating the codebase
+
+Most of the code you'll have to work on is in `$GCC_TOP_DIR/gcc/rust` but you may in some rare occasions have to modify code in `$GCC_TOP_DIR/libgrust`.
+
+We recommend using either a language server protocol or ctags to easily jump on/find a given definition and navigate the code. They're not infallible though, some big files such as `rust-parse-impl.h` may resist. You may therefore require `grep`/`rg` sometimes.
+
+* `gcc/rust/`
+  * `metada/` - Crate metadata export
+  * `ast/` - Abstract syntax tree definitions/operations
+  * `checks/` - Checking passes on the AST/HIR
+  * `hir/` - High level intermediate representation
+  * `expand/` - Macro expansion
+  * `lex` - Lexing
+  * `backend/` - HIR to `GENERIC` translation
+  * `typecheck/` - Typechecker
+  * `util/` - Misc utilities
+  * `parse/` - Parser code
+  * `resolve/` - Name resolver (both versions)
+* `libgrust/`
+  * `libformat_parser/` - Format args parser (builtin `format!` macro)
+  * `libproc_macro/` - Rust procedural macro interface
+  * `libproc_macro_internal/` - Procedural macro business logic
+
+We advise newcomers to identify which part of the compiler their issue rely on before working on it. Sometimes it might not be obvious, for example the parser let many edge cases slip in the AST because of macros expansion, those invalid snippets are rejected at a later stage during AST validation.
+
 # Misc
 
 You may want to use a language server protocol. A compilation database can be generated using [`bear`](https://github.com/rizsotto/Bear), older versions are incompatible with multiple jobs. You either need to compile bear from source or use it using only one job. You don't need to regenerate the database everytime.
