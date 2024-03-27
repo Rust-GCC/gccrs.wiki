@@ -72,7 +72,28 @@ Tests are using the [DejaGNU framework](https://www.gnu.org/software/dejagnu/).
 
 Test results and options used are available in `$GCC_TOP_DIR/build/gcc/testsuite/rust/rust.sum`. You can also access test output in `$GCC_TOP_DIR/build/gcc/testsuite/rust/rust.log` if you wish to quickly investigate why a test is failing.
 
+Invoke a subset of the testsuite. For example, to only run tests that are currently known/expected to fail:
+```bash
+make check-rust RUNTESTFLAGS="xfail.exp"
+```
+
+There are the following sets of tests:
+* `compile.exp` - compilation tests
+* `execute.exp` - execution tests
+* `xfail.exp` - tests that are currently known/expected to fail
+
+Invoke only a specific test :
+```bash
+make check-rust RUNTESTFLAGS="--all compile.exp=continue1.rs"
+```
+
 # Setting up a development environment
+
+The following dependencies are required on Ubuntu
+```
+$ apt install build-essential libgmp3-dev libmpfr-dev libmpc-dev flex bison autogen gcc-multilib dejagnu
+```
+
 
 ⚠️ Every GCC commit shall compile properly.
 
