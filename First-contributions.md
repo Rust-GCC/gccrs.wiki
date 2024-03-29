@@ -61,6 +61,31 @@ mv $GCC_TOP_DIR/contrib/clang-format $GCC_TOP_DIR/.clang-format
 
 Version 10 of `clang-format` shall be used as newer versions are incompatible. All commits shall be properly formatted, "format commits" shall be avoided at all cost because it makes the commit history harder to work with.
 
+The formatting script does not trigger but GCC's coding style specifies that if containing a single instruction shall not use enclosing braces.
+
+<details open>
+<summary>:no_entry: </summary>
+
+```cpp
+if (condition)
+  {
+  single_instruction();
+  }
+```
+
+</details>
+
+<details open>
+<summary>:heavy_check_mark:</summary>
+
+```cpp
+if (condition)
+  single_instruction();
+```
+
+</details>
+
+
 ## Configure
 
 The configure script will check that your computer has all required dependencies to compile the project. To configure the project, you need to create a directory somewhere that will hold all build artifacts. Note that the root directory of the project should not be used as GCC's build system doesn't really like this but you may create a directory within the project's tree.
