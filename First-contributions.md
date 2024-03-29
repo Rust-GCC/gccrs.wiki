@@ -69,7 +69,7 @@ The formatting script does not trigger but GCC's coding style specifies that if 
 ```cpp
 if (condition)
   {
-  single_instruction();
+  single_statement();
   }
 ```
 
@@ -80,7 +80,7 @@ if (condition)
 
 ```cpp
 if (condition)
-  single_instruction();
+  single_statement();
 ```
 
 </details>
