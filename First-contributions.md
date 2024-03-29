@@ -4,6 +4,63 @@ Contributing to this project might appear daunting to some, here is a quick guid
 
 It is usually easier for people to work on their own fork of the project. To do so you need to fork the repository and clone it locally on your computer. The first steps we advise are usually the same for everyone, you need to configure and compile the project.
 
+
+# Setting up a development environment
+
+The following dependencies are required on Ubuntu
+```
+$ apt install build-essential libgmp3-dev libmpfr-dev libmpc-dev flex bison autogen gcc-multilib dejagnu
+```
+
+
+⚠️ Every GCC commit shall compile properly.
+
+## Commits
+
+GCC requires a specific format in commit messages. A commit message shall contains the following elements:
+* Short title
+* Description (why the commit exists)
+* Changelog
+
+Every commit shall have clear copyright information. When using [Developer's Certificate of Origin](https://gcc.gnu.org/dco.html), a commit may need a `Signed-off-by` line:
+* Commit sign off (`git commit -s`)
+
+### Changelog
+
+The changelog is quite tricky to get right, a git command is therefore provided to generate most of it. This command can be installed by launching the git customization shell script in `contrib`:
+
+```bash
+$GCC_TOP_DIR/contrib/gcc-git-customization.sh
+```
+
+This script provides a new git command to replace `git commit`.
+
+```bash
+git gcc-commit-mklog -s
+```
+
+Alternatively, a direct invocation of the python script can be used to scaffold the changelog to be used in the commit message:
+
+```bash
+$ git show | $GCC_TOP_DIR/contrib/mklog.py
+```
+
+### Developer's certificate of origin
+
+We require people to sign their commit using [the `-s` option](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt--s). This option will append a signature to the commit's message. This signature acknowledges the developer owns the right of the code. You can find more information about this [on the official DCO website](https://developercertificate.org/) as well as the [gnu website](https://gcc.gnu.org/dco.html). Note that we also require everyone to send a message in their first pull request stating they understood and agreed with the DCO.
+
+There is an alternative to the DCO system but it may be harder to setup, check the GNU website for more information.
+
+## Code format
+
+We use `clang-format` to check and format the patches. The configuration can be found at `$GCC_TOP_DIR/contrib/clang-format`. You may copy this file to the root directory using the following command to ensure `clang-format` works properly.
+
+```bash
+mv $GCC_TOP_DIR/contrib/clang-format $GCC_TOP_DIR/.clang-format
+```
+
+Version 10 of `clang-format` shall be used as newer versions are incompatible. All commits shall be properly formatted, "format commits" shall be avoided at all cost because it makes the commit history harder to work with.
+
 ## Configure
 
 The configure script will check that your computer has all required dependencies to compile the project. To configure the project, you need to create a directory somewhere that will hold all build artifacts. Note that the root directory of the project should not be used as GCC's build system doesn't really like this but you may create a directory within the project's tree.
@@ -86,62 +143,6 @@ Invoke only a specific test :
 ```bash
 make check-rust RUNTESTFLAGS="--all compile.exp=continue1.rs"
 ```
-
-# Setting up a development environment
-
-The following dependencies are required on Ubuntu
-```
-$ apt install build-essential libgmp3-dev libmpfr-dev libmpc-dev flex bison autogen gcc-multilib dejagnu
-```
-
-
-⚠️ Every GCC commit shall compile properly.
-
-## Commits
-
-GCC requires a specific format in commit messages. A commit message shall contains the following elements:
-* Short title
-* Description (why the commit exists)
-* Changelog
-
-Every commit shall have clear copyright information. When using [Developer's Certificate of Origin](https://gcc.gnu.org/dco.html), a commit may need a `Signed-off-by` line:
-* Commit sign off (`git commit -s`)
-
-### Changelog
-
-The changelog is quite tricky to get right, a git command is therefore provided to generate most of it. This command can be installed by launching the git customization shell script in `contrib`:
-
-```bash
-$GCC_TOP_DIR/contrib/gcc-git-customization.sh
-```
-
-This script provides a new git command to replace `git commit`.
-
-```bash
-git gcc-commit-mklog -s
-```
-
-Alternatively, a direct invocation of the python script can be used to scaffold the changelog to be used in the commit message:
-
-```bash
-$ git show | $GCC_TOP_DIR/contrib/mklog.py
-```
-
-### Developer's certificate of origin
-
-We require people to sign their commit using [the `-s` option](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt--s). This option will append a signature to the commit's message. This signature acknowledges the developer owns the right of the code. You can find more information about this [on the official DCO website](https://developercertificate.org/) as well as the [gnu website](https://gcc.gnu.org/dco.html). Note that we also require everyone to send a message in their first pull request stating they understood and agreed with the DCO.
-
-There is an alternative to the DCO system but it may be harder to setup, check the GNU website for more information.
-
-## Code format
-
-We use `clang-format` to check and format the patches. The configuration can be found at `$GCC_TOP_DIR/contrib/clang-format`. You may copy this file to the root directory using the following command to ensure `clang-format` works properly.
-
-```bash
-mv $GCC_TOP_DIR/contrib/clang-format $GCC_TOP_DIR/.clang-format
-```
-
-Version 10 of `clang-format` shall be used as newer versions are incompatible. All commits shall be properly formatted, "format commits" shall be avoided at all cost because it makes the commit history harder to work with.
 
 # Running the compiler
 
