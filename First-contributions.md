@@ -206,8 +206,6 @@ You can open a PR early if you want some feedback, please use the "draft" status
 
 Most of the code you'll have to work on is in `$GCC_TOP_DIR/gcc/rust` but you may in some rare occasions have to modify code in `$GCC_TOP_DIR/libgrust`.
 
-We recommend using either a language server protocol or ctags to easily jump on/find a given definition and navigate the code. They're not infallible though, some big files such as `rust-parse-impl.h` may resist. You may therefore require `grep`/`rg` sometimes.
-
 * `gcc/rust/`
   * `metada/` - Crate metadata export
   * `ast/` - Abstract syntax tree definitions/operations
@@ -227,10 +225,16 @@ We recommend using either a language server protocol or ctags to easily jump on/
 
 We advise newcomers to identify which part of the compiler their issue rely on before working on it. Sometimes it might not be obvious, for example the parser let many edge cases slip in the AST because of macros expansion, those invalid snippets are rejected at a later stage during AST validation.
 
-# Misc
+### Moving around
 
-You may want to use a language server protocol. A compilation database can be generated using [`bear`](https://github.com/rizsotto/Bear), older versions are incompatible with multiple jobs. You either need to compile bear from source or use it using only one job. You don't need to regenerate the database everytime.
+We recommend using either a language server protocol or ctags to easily jump on/find a given definition and navigate the code. They're not infallible though, some big files such as `rust-parse-impl.h` may resist. You may therefore require `grep`/`rg` sometimes.
+
+In case you want to use a language server protocol, a compilation database can be generated using [`bear`](https://github.com/rizsotto/Bear), older versions of bear are incompatible with multiple jobs. You either need to compile bear from source or use it using only one job. You don't need to regenerate the database every time.
 
 ```bash
 bear -- make -j1
 ```
+
+# Misc
+
+Keep in mind that even if you can modify common files in GCC, other parts of the compiler may follow some unmentioned rules. For example, no common directory shall be modified during the freeze period between November and the release to prevent things from breaking.
