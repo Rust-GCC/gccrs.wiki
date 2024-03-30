@@ -56,7 +56,7 @@ There is an alternative to the DCO system but it may be harder to setup, check t
 We use `clang-format` to check and format the patches. The configuration can be found at `$GCC_TOP_DIR/contrib/clang-format`. You may copy this file to the root directory using the following command to ensure `clang-format` works properly.
 
 ```bash
-mv $GCC_TOP_DIR/contrib/clang-format $GCC_TOP_DIR/.clang-format
+cp $GCC_TOP_DIR/contrib/clang-format $GCC_TOP_DIR/.clang-format
 ```
 
 Version 10 of `clang-format` shall be used as newer versions are incompatible. All commits shall be properly formatted, "format commits" shall be avoided at all cost because it makes the commit history harder to work with.
