@@ -12,7 +12,7 @@ The following dependencies are required on Ubuntu
 $ apt install build-essential libgmp3-dev libmpfr-dev libmpc-dev flex bison autogen gcc-multilib dejagnu cargo
 ```
 
-`cargo` is required because some components of gccrs are written in rust. In the future this will change as GCC will be able to compile those rust components.
+`cargo` is required because some components of GCC are written in rust. In the future this will change as GCC will be able to compile those rust components.
 
 
 ⚠️ Every GCC commit shall compile properly.
