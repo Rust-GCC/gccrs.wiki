@@ -1,3 +1,7 @@
+:warning: Name resolution is being changed. A new version "name-resolution 2.0" is in progress.
+
+# Current name resolution
+
 Consider the following simple rust program:
 
 ```
@@ -104,3 +108,28 @@ root-rib id=ROOT_RIB_ID {
 ```
 
 The important piece here is that for every BlockExpr on a function for example compilers need to know all of the locals associated with this block in order for it to be able to build the correct stack frame information. https://en.wikipedia.org/wiki/Call_stack
+
+# Name resolution 2.0
+
+This new name resolution can be activated using the flag `-frust-name-resolution-2.0`.
+
+This new name resolution runs in multiple steps. All those steps fill a [trie](https://en.wikipedia.org/wiki/Trie)-like structure.
+
+## Top level name resolution
+
+Collect all definitions in a crate.
+
+## Early name resolution
+
+This step runs multiple time during the macro expansion phase. It resolves Path, modules and macros. This allows macros to expand into new macro definitions that are subsequently resolved until a fixed point is reached. Name resolution errors are only emitted once that fixed point is reached.
+
+## Late name resolution
+
+Resolve types and identifiers.
+
+## Typechecking and later steps
+
+Once all those steps done, the structure shall not be modified anymore and the name resolution result can be retrieved using an `ImmutableNameResolutionContext`.
+
+
+
