@@ -144,8 +144,10 @@ This configuration will require additional tools but may speedup your workflow.
 You may then build using make. You can specify the amount of jobs that should be used.
 
 ```bash
-make -j32
+make
 ```
+
+gcc is large enough to warrant exploring compiling with a multiple threads : consider using the `-j` flag with `make`
 
 ## Testing the compiler
 
