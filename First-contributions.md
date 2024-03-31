@@ -147,7 +147,7 @@ You may then build using make. You can specify the amount of jobs that should be
 make
 ```
 
-gcc is large enough to warrant exploring compiling with a multiple threads : consider using the `-j` flag with `make`
+gcc is large enough to warrant exploring compiling with multiple threads : consider using the `-j` flag with `make`
 
 ## Testing the compiler
 
