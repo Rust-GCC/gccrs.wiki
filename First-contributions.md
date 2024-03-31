@@ -2,7 +2,18 @@ Contributing to this project might appear daunting to some, here is a quick guid
 
 # Fork & Clone
 
-It is usually easier for people to work on their own fork of the project. To do so you need to fork the repository and clone it locally on your computer. The first steps we advise are usually the same for everyone, you need to configure and compile the project.
+It is required for people to work on their own fork of the project because it is impossible to create a new branch without being part of the GCC team. To do so you need to fork the repository and clone it locally on your computer. You will be able to push any branch you want on this forked remote.
+
+Once your are ready to share your work, you can open a PR on the real GCCRS repository and select the branch from your fork. Github usually suggest to create a new pull request from your most recently pushed branch. Keep in mind you'll need to synchronize your fork often.
+
+Even though you can't push directly to the main repository, you can use it to read & fetch latest commits. You can add a new remote using the following command.
+
+```bash
+git remote add upstream git@github.com:Rust-GCC/gccrs.git
+```
+
+
+The next steps we advise are usually the same for everyone, you need to configure and compile the project.
 
 
 # Setting up a development environment
