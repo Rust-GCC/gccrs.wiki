@@ -203,6 +203,16 @@ export GCCRS_INCOMPLETE_AND_EXPERIMENTAL_COMPILER_DO_NOT_USE=1
 
 We usually advise people to choose a recent issue (some may be outdated) with the tag [`good-first-pr`](https://github.com/Rust-GCC/gccrs/issues?q=is%3Aissue+is%3Aopen+label%3Agood-first-pr) to begin with. You can ask a maintainer to be assigned to the issue, it will prevent people from doing the same work. You may then create a branch on your fork and work on identifying and fixing the issue before opening a PR.
 
+We advise against using the `master`/`main` branch on your fork, instead create a new branch from `master`/`main`:
+```bash
+git checkout master # ensure we're already on master
+git pull --rebase # make sure we got the latest changes, you may need to "sync" your fork first
+git checkout -b my-branch-name # create the new branch with a meaningful name
+```
+
+This will allow you to work on multiple areas of the compiler or issues at the same time. You will still be able to create a PR from this branch to the main repository. It'll simply be more convenient.
+
+
 ## Add a new file
 
 It may be required to add a new file, this can be done easily by modifying `$GCC_TOP_DIR/gcc/rust/Make-lang.in`. GCC uses `.cc` extension for C++ files.
@@ -274,6 +284,22 @@ In case you want to use a language server protocol, a compilation database can b
 ```bash
 bear -- make -j1
 ```
+
+## Cleaning up your PR
+
+Every commit in your PR shall compile and be well formatted. This doesn't mean you should make no mistake or push code that doesn't compile on some target. It only means the maintainers will merge a PR when it is clean and ready. You are free to use any workflow you want and create as many commit as you want on your branch, but you'll need to squash some together and rewrite the commit message of some others at some point before removing the draft status your PR.
+
+To do so:
+- avoid merge commits
+- use git interactive rebase extensively
+
+```bash
+git rebase -i firstcommitofyourprsha~ # eg. git rebase -i fe0fca123~
+```
+
+Note the tilde, it tells git to rebase to the given commit **included**.
+
+After this command, a text editor shall open in front of you with instructions from git showing you available operations. Note that deleting a line will effectively delete the corresponding commit. No changes are applied until you save and quit the editor (`ESC` + `:wq` for vi[m]).
 
 # Misc
 
