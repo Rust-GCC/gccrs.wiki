@@ -1,3 +1,5 @@
+# Overview
+
 
 ```mermaid
 ---
@@ -79,13 +81,13 @@ stateDiagram-v2
     RTL --> Assembly
 ```
 
-# Lexer [`gcc/rust/lex`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/lex)
+## Lexer [`gcc/rust/lex`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/lex)
 
 Take rust code and recognize different token patterns. Separate those patterns in a buffered queue ([`rust-lex`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/lex/rust-lex.h)).
 
 Tokens are defined in [a macro](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/lex/rust-token.h#L68).
 
-# Parser [`gcc/rust/parse`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/parse)
+## Parser [`gcc/rust/parse`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/parse)
 
 Parser implementation can be found [here](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/parse/rust-parse-impl.h).
 
@@ -93,46 +95,47 @@ Accepted syntax may be relaxed, this is fine because it might get modified later
 
 For example we might accept at this stage functions without body. As long as a macro expand it to a proper function later or strip it out this is fine, we'll error out later.
 
-# AST
+## AST
 
-## Attribute checker [`gcc/rust/util/rust-attribute`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/util/rust-attributes.h)
+### Attribute checker [`gcc/rust/util/rust-attribute`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/util/rust-attributes.h)
 Check the validity of attributes. Check if attributes are applied on correct items, within allowed context.
 
-## Expansion stage [`gcc/rust/expand`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/expand)
+### Expansion stage [`gcc/rust/expand`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/expand)
 
 Fixed point expansion loop. If the AST has changed during one iteration we loop again until it stays the same or the maximum allowed number of iteration has been reached.
 
-### Cfg stripping [`gcc/rust/expand/rust-cfg-strip`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/expand/rust-cfg-strip.h)
+#### Cfg stripping [`gcc/rust/expand/rust-cfg-strip`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/expand/rust-cfg-strip.h)
 
 Remove disabled items (eg. `#[cfg(false)]`). See [conditional compilation](https://doc.rust-lang.org/reference/conditional-compilation.html).
 
-### Top level name resolution [`gcc/rust/resolve/rust-ast-resolve-toplevel`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-ast-resolve-toplevel.h)
+#### Top level name resolution [`gcc/rust/resolve/rust-ast-resolve-toplevel`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-ast-resolve-toplevel.h)
 
 Collect all definitions (Struct, Functions, Modules, Traits)
 
-### Early name resolution [`gcc/rust/resolve/rust-early-name-resolver-2.0`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-early-name-resolver-2.0.h)
+#### Early name resolution [`gcc/rust/resolve/rust-early-name-resolver-2.0`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-early-name-resolver-2.0.h)
 
 Resolve all macro invocations (mbe, proc-macros...)
 
-### Expansion [`gcc/rust/expand`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/expand)
+#### Expansion [`gcc/rust/expand`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/expand)
 
 Expand all macros invocation found. Do not error out if something is missing as it might be expanded during next iterations.
 
-## AST Validation [`gcc/rust/checks/errors/rust-ast-validation`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/checks/errors/rust-ast-validation.h)
+### AST Validation [`gcc/rust/checks/errors/rust-ast-validation`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/checks/errors/rust-ast-validation.h)
 
 Ensure the AST is valid and properly constructed. We error out on some syntax previously accepted during parsing.
 
-## Feature gating [`gcc/rust/checks/rust-feature-gate`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/checks/errors/rust-feature-gate.h)
+### Feature gating [`gcc/rust/checks/rust-feature-gate`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/checks/errors/rust-feature-gate.h)
 
 Some features should only be accepted if they are enabled ([nightly features](https://doc.rust-lang.org/rustdoc/unstable-features.html))
 
-## Late name resolution [`gcc/rust/resolve/rust-late-name-resolver-2.0`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-late-name-resolver-2.0.h)
+### Late name resolution [`gcc/rust/resolve/rust-late-name-resolver-2.0`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-late-name-resolver-2.0.h)
 
 Resolve everything else
 
-# HIR
+## HIR
 
-## Lowering
+### Lowering
 
-# BIR
+## BIR
 
+# Helpful bits
