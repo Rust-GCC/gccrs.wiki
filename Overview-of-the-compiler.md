@@ -1,6 +1,3 @@
-# Overview
-
-
 ```mermaid
 ---
 title: GCCRS Graph
@@ -81,6 +78,8 @@ stateDiagram-v2
     RTL --> Assembly
 ```
 
+# Compiler steps breakdown
+
 ## Lexer [`gcc/rust/lex`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/lex)
 
 Take rust code and recognize different token patterns. Separate those patterns in a buffered queue ([`rust-lex`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/lex/rust-lex.h)).
@@ -139,3 +138,9 @@ Resolve everything else
 ## BIR
 
 # Helpful bits
+
+* `gcc/rust/util/rust-hir-map` - Retrieve an item/ast node from it's node id.
+* `gcc/rust/lex/token.h` - Retrieve a macro to build a list of tokens.
+* `gcc/rust/util/lang-items.h` - Retrieve existing lang items.
+* `gcc/rust/check/errors/rust-feature-gate.cc` - Retrieve the list of existing nightly features.
+* `gcc/rust/util/rust-keyword-values.h` - Retrieve the list of existing keywords and weak keywords.
