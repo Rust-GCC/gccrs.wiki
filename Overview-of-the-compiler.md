@@ -83,7 +83,7 @@ stateDiagram-v2
 
 Take rust code and recognize different token patterns. Separate those patterns in a buffered queue ([`rust-lex`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/lex/rust-lex.h)).
 
-Token are defined in [a macro](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/lex/rust-token.h#L68).
+Tokens are defined in [a macro](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/lex/rust-token.h#L68).
 
 # Parser [`gcc/rust/parse`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/parse)
 
@@ -100,7 +100,7 @@ Check the validity of attributes. Check if attributes are applied on correct ite
 
 ## Expansion stage [`gcc/rust/expand`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/expand)
 
-Fixed point expansion loop
+Fixed point expansion loop. If the AST has changed during one iteration we loop again until it stays the same or the maximum allowed number of iteration has been reached.
 
 ### Cfg stripping [`gcc/rust/expand/rust-cfg-strip`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/expand/rust-cfg-strip.h)
 
@@ -108,7 +108,7 @@ Remove disabled items (eg. `#[cfg(false)]`). See [conditional compilation](https
 
 ### Top level name resolution [`gcc/rust/resolve/rust-ast-resolve-toplevel`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-ast-resolve-toplevel.h)
 
-Collect all definitions (Struct, Functions, Modules)
+Collect all definitions (Struct, Functions, Modules, Traits)
 
 ### Early name resolution [`gcc/rust/resolve/rust-early-name-resolver-2.0`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/resolve/rust-early-name-resolver-2.0.h)
 
@@ -116,7 +116,7 @@ Resolve all macro invocations (mbe, proc-macros...)
 
 ### Expansion [`gcc/rust/expand`](https://github.com/Rust-GCC/gccrs/tree/master/gcc/rust/expand)
 
-Expand all macro invocation found. Do not error out if something is missing as it might be expanded during next iterations.
+Expand all macros invocation found. Do not error out if something is missing as it might be expanded during next iterations.
 
 ## AST Validation [`gcc/rust/checks/errors/rust-ast-validation`](https://github.com/Rust-GCC/gccrs/blob/master/gcc/rust/checks/errors/rust-ast-validation.h)
 
