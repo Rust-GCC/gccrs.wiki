@@ -114,6 +114,8 @@ This guide will assume you created a `build` directory at the root of the projec
 ../configure --disable-bootstrap --enable-multilib --enable-languages=rust
 ```
 
+If the configure step fails it may means you lack a dependency. Most of the dependencies can be found using your package manager, however some might be trickier than others. There is a script `contrib/download_prerequisites` to download specific versions of some required libraries at the root of the project. Once downloaded, GCC's build system should pick them up automatically.
+
 You may want to use some additional flags or specify the compiler (Yes, GCC can be compiled with clang!). Here is another example with some extra configuration:
 
 ```bash
