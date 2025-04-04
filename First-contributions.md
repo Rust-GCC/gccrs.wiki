@@ -219,7 +219,9 @@ This will allow you to work on multiple areas of the compiler or issues at the s
 
 It may be required to add a new file, this can be done easily by modifying `$GCC_TOP_DIR/gcc/rust/Make-lang.in`. GCC uses `.cc` extension for C++ files.
 
-## System headers
+
+## Quirks and additional rules
+### System headers
 
 We cannot use system headers in GCC, you must use `rust-system` header instead.
 
@@ -239,6 +241,30 @@ We cannot use system headers in GCC, you must use `rust-system` header instead.
 
 ```cpp
 #include "rust-system.h"
+```
+
+</details>
+
+### Quote formatting
+
+When emitting an error or a message you cannot use regular quotes `'` because it would break on a different locale. The proper way to quote a string is either to use `%qs` in the formatting string or `%<` delimiters.
+
+<details open>
+<summary>:no_entry: </summary>
+
+```cpp
+rust_error_at(location, ErrorCode::E000, "Error with variable '%s'", my_variable.as_string().c_str());
+rust_error_at(location, ErrorCode::E000, "Error with 'as' keyword");
+```
+
+</details>
+
+<details open>
+<summary>:heavy_check_mark:</summary>
+
+```cpp
+rust_error_at(location, ErrorCode::E000, "Error with variable %qs", my_variable.as_string().c_str());
+rust_error_at(location, ErrorCode::E000, "Error with %<as%> keyword");
 ```
 
 </details>
