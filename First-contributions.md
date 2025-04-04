@@ -219,6 +219,30 @@ This will allow you to work on multiple areas of the compiler or issues at the s
 
 It may be required to add a new file, this can be done easily by modifying `$GCC_TOP_DIR/gcc/rust/Make-lang.in`. GCC uses `.cc` extension for C++ files.
 
+## System headers
+
+We cannot use system headers in GCC, you must use `rust-system` header instead.
+
+<details open>
+<summary>:no_entry: </summary>
+
+```cpp
+#include <iostream>
+#include <cstdio>
+#include <vector>
+```
+
+</details>
+
+<details open>
+<summary>:heavy_check_mark:</summary>
+
+```cpp
+#include "rust-system.h"
+```
+
+</details>
+
 ## Writing a test
 
 Do not forget to add a new test to highlight the fixed behavior. The rust testsuite can be found in `$GCC_TOP_DIR/gcc/testsuite/rust`. Most test only run the compiler and not the resulting binary. The former can be found under `compile` while the latter can be found under `execute`.
