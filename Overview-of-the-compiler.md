@@ -6,7 +6,8 @@ stateDiagram-v2
     Rust --> Tokens: Lexer
     Tokens --> AST: Parser
     state AST {
-        [*] --> attr_checking
+        [*] --> feature_collection
+        feature_collection: Feature collection
         attr_checking: Attribute Checker
         cfg_stripping: Cfg stripping
         toplevel_nr: Top level name resolution
@@ -14,6 +15,7 @@ stateDiagram-v2
         validation: Validation
         late: Late name resolution
         feature_gating: Feature gating
+        feature_collection --> attr_checking
         attr_checking --> cfg_stripping
         cfg_stripping --> toplevel_nr
         toplevel_nr --> early_nr
