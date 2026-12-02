@@ -39,3 +39,12 @@ Right now we're dumping the AST and we get rid of every formatting modifiers.
 
 
 # Required bits
+
+- **public** types
+    - canonical path
+    - source location ?
+- **public** values
+    - canonical path
+    - we don't need body information for functions
+    - source location ?
+- macros (do we need canonical path ? `macro_use` prelude make their complete path useless but they are still reachable with complete path)
